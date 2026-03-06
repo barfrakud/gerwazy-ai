@@ -1,0 +1,32 @@
+<VirtualHost *:80>
+    ServerName app.example.com
+
+    RewriteEngine On
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    ErrorLog "/www/wwwlogs/app.example.com-error_log"
+    CustomLog "/www/wwwlogs/app.example.com-access_log" combined
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName app.example.com
+
+    SSLEngine On
+    SSLCertificateFile /www/server/panel/vhost/cert/app.example.com/fullchain.pem
+    SSLCertificateKeyFile /www/server/panel/vhost/cert/app.example.com/privkey.pem
+
+    ProxyRequests Off
+    SSLProxyEngine On
+    ProxyPreserveHost On
+
+    RequestHeader set X-Forwarded-Proto "https"
+    RequestHeader set X-Forwarded-Port "443"
+    RequestHeader set X-Forwarded-Host "app.example.com"
+
+    ProxyPass / http://127.0.0.1:8000/ timeout=120 keepalive=On retry=0
+    ProxyPassReverse / http://127.0.0.1:8000/
+    ProxyPassReverseCookiePath / /
+
+    ErrorLog "/www/wwwlogs/app.example.com-error_log"
+    CustomLog "/www/wwwlogs/app.example.com-access_log" combined
+</VirtualHost>

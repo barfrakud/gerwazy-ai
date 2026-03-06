@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .btn-base {
+        @apply inline-flex items-center justify-center whitespace-nowrap rounded-lg font-medium leading-none transition ease-in-out duration-150 focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply btn-base bg-gunmetal-500 text-white hover:bg-gunmetal-400 focus:ring-slatish-gray-700;
+    }
+
+    .btn-secondary {
+        @apply btn-base bg-silver text-white hover:bg-silver-400 focus:ring-silver-600;
+    }
+
+    .btn-muted {
+        @apply btn-base bg-silver-700 text-rich-black hover:bg-reseda-green-600 focus:ring-silver-600;
+    }
+
+    .btn-danger {
+        @apply btn-base bg-dun-500 text-gunmetal hover:bg-dun-400 focus:ring-dun-300;
+    }
+
+    .btn-xs {
+        @apply h-8 px-3 text-xs;
+    }
+
+    .btn-sm {
+        @apply h-9 px-3 text-sm;
+    }
+
+    .btn-md {
+        @apply h-10 px-4 text-xs font-semibold uppercase tracking-widest;
+    }
+
+    .btn-icon {
+        @apply p-2 rounded-full;
+    }
+
+    .link-action {
+        @apply text-gunmetal-500 hover:text-gunmetal-300 text-xs font-semibold;
+    }
+
+    .link-danger {
+        @apply text-dun-200 hover:text-dun-300 text-xs font-semibold;
+    }
+}
+
+/* Customize markdown in chatbox */
+.markdown-content p {
+    color: black;
+    /* font-size: small; */
+    /* background-color: yellow */
+    /* Example paragraph styling */
+}
+
+@media screen and (min-width: 768px) {
+    .markdown-content p {
+        font-size: normal;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .markdown-content p {
+        font-size: small;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .markdown-content code {
+        font-size: normal;
+        font-family: 'Courier New', Courier, monospace;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .markdown-content code {
+        font-size: small;
+        /* font-family: 'Courier New'; */
+        font-family: 'Courier New';
+    }
+}

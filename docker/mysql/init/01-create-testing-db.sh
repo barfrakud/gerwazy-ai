@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+TEST_DB_DATABASE="${TEST_DB_DATABASE:-testing}"
+APP_DB_USER="${MYSQL_USER:-gerwazy}"
+
+mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<SQL
+CREATE DATABASE IF NOT EXISTS \`${TEST_DB_DATABASE}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+GRANT ALL PRIVILEGES ON \`${TEST_DB_DATABASE}\`.* TO '${APP_DB_USER}'@'%';
+FLUSH PRIVILEGES;
+SQL

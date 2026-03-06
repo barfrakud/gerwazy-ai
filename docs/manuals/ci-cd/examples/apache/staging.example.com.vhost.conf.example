@@ -1,0 +1,43 @@
+<VirtualHost *:80>
+    ServerName staging.example.com
+
+    RewriteEngine On
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    ErrorLog "/www/wwwlogs/staging.example.com-error_log"
+    CustomLog "/www/wwwlogs/staging.example.com-access_log" combined
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName staging.example.com
+
+    SSLEngine On
+    SSLCertificateFile /www/server/panel/vhost/cert/staging.example.com/fullchain.pem
+    SSLCertificateKeyFile /www/server/panel/vhost/cert/staging.example.com/privkey.pem
+
+    ProxyRequests Off
+    SSLProxyEngine On
+    ProxyPreserveHost On
+
+    RequestHeader set X-Forwarded-Proto "https"
+    RequestHeader set X-Forwarded-Port "443"
+    RequestHeader set X-Forwarded-Host "staging.example.com"
+
+    # Restrict staging access to selected public IP addresses.
+    # Replace the example addresses below with real values.
+    <Location />
+        # Developer public IP(s)
+        Require ip 203.0.113.10
+        Require ip 198.51.100.0/24
+        # Local calls from VPS (curl/smoke test from same host)
+        Require ip 127.0.0.1
+        Require ip ::1
+    </Location>
+
+    ProxyPass / http://127.0.0.1:8001/ timeout=120 keepalive=On retry=0
+    ProxyPassReverse / http://127.0.0.1:8001/
+    ProxyPassReverseCookiePath / /
+
+    ErrorLog "/www/wwwlogs/staging.example.com-error_log"
+    CustomLog "/www/wwwlogs/staging.example.com-access_log" combined
+</VirtualHost>

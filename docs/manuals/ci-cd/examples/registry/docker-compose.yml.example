@@ -1,0 +1,18 @@
+services:
+  registry:
+    image: registry:3
+    container_name: gerwazy-registry
+    restart: unless-stopped
+    env_file:
+      - ./registry.env
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./data:/var/lib/registry
+      - ./auth:/auth
+    networks:
+      - gerwazy-infra
+
+networks:
+  gerwazy-infra:
+    driver: bridge
